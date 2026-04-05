@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ありがとうございます | セミナーご興味の登録完了</title>
+  <meta name="description" content="セミナーへの興味表明ありがとうございます。詳細は改めてメルマガでお届けいたします。">
+  <meta name="robots" content="noindex, nofollow">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== CSS Variables ===== */
+    :root {
+      --primary: #0D1B3E;
+      --primary-mid: #162D5A;
+      --primary-light: #1E3A6E;
+      --accent: #C9A96E;
+      --accent-light: #DBBF8A;
+      --accent-glow: rgba(201, 169, 110, 0.3);
+      --bg: #0A1628;
+      --bg-light: #F9F7F4;
+      --white: #FFFFFF;
+      --text: #F0EDE8;
+      --text-muted: rgba(240, 237, 232, 0.6);
+      --border: rgba(201, 169, 110, 0.2);
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+      --radius: 16px;
+      --radius-sm: 8px;
+    }
+
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== Scroll Progress Bar ===== */
+    .scroll-indicator {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      z-index: 200;
+      width: 0%;
+      transition: width 0.1s;
+    }
+
+    /* ===== Navigation ===== */
+    #mainNav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 40px;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    #mainNav.scrolled {
+      background: rgba(13, 27, 62, 0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-logo span {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #080F1E 0%, #0D1B3E 30%, #162D5A 60%, #1E3A6E 100%);
+      position: relative;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    /* Animated background blobs */
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.12;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .hero-blob-1 {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -10%;
+      right: -5%;
+      animation-delay: 0s;
+    }
+
+    .hero-blob-2 {
+      width: 400px;
+      height: 400px;
+      background: var(--accent-light);
+      bottom: -10%;
+      left: -5%;
+      animation-delay: 2s;
+    }
+
+    .hero-blob-3 {
+      width: 300px;
+      height: 300px;
+      background: #4A6FA5;
+      top: 40%;
+      left: 30%;
+      animation-delay: 4s;
+      opacity: 0.08;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-20px) scale(1.05); }
+    }
+
+    /* Subtle particle dots */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(201, 169, 110, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at 60% 70%, rgba(201, 169, 110, 0.06) 1px, transparent 1px),
+        radial-gradient(circle at 80% 20%, rgba(201, 169, 110, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at 40% 80%, rgba(201, 169, 110, 0.04) 1px, transparent 1px);
+      background-size: 100px 100px, 150px 150px, 200px 200px, 120px 120px;
+      animation: drift 20s linear infinite;
+    }
+
+    @keyframes drift {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50px); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 640px;
+      padding: 0 24px;
+    }
+
+    /* Check icon */
+    .hero-icon-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      box-shadow: 0 8px 40px var(--accent-glow);
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .hero-icon-wrap::after {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      right: -6px;
+      bottom: -6px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 169, 110, 0.3);
+      animation: pulse-ring 2.5s ease-out infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(1.3); opacity: 0; }
+    }
+
+    .hero-icon-wrap .material-icons {
+      font-size: 40px;
+      color: var(--primary);
+    }
+
+    /* Decorative line */
+    .hero-line {
+      width: 48px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin: 0 auto 36px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--white);
+      margin-bottom: 12px;
+      word-break: keep-all;
+      letter-spacing: 0.04em;
+    }
+
+    .hero h1 .accent {
+      color: var(--accent);
+    }
+
+    .hero-message {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight: 300;
+      line-height: 2.2;
+      color: var(--text);
+      margin-bottom: 48px;
+      letter-spacing: 0.06em;
+    }
+
+    .message-mail-icon {
+      font-size: 1.2em;
+      vertical-align: middle;
+      color: var(--accent);
+      margin-right: 4px;
+      position: relative;
+      top: -1px;
+    }
+
+    /* Schedule card */
+    .schedule-card {
+      margin-top: 8px;
+      padding: 28px 36px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(8px);
+      max-width: 360px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .schedule-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      margin-bottom: 12px;
+    }
+
+    .schedule-divider {
+      width: 32px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      margin: 12px auto;
+    }
+
+    .schedule-date {
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: 0.04em;
+      line-height: 2;
+    }
+
+    .schedule-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      margin-top: 4px;
+    }
+
+    /* ===== Wave Divider ===== */
+    .wave {
+      line-height: 0;
+      background: var(--bg);
+    }
+
+    .wave svg {
+      display: block;
+      width: 100%;
+      height: 90px;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background: #060D1A;
+      padding: 32px 24px;
+      text-align: center;
+      border-top: 1px solid rgba(201, 169, 110, 0.1);
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .footer-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-text .accent {
+      color: var(--accent);
+    }
+
+    /* ===== Scroll Animations ===== */
+    .fi {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fi.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fi.delay-1 { transition-delay: 0.15s; }
+    .fi.delay-2 { transition-delay: 0.3s; }
+    .fi.delay-3 { transition-delay: 0.45s; }
+    .fi.delay-4 { transition-delay: 0.6s; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      #mainNav {
+        padding: 16px 24px;
+      }
+
+      .hero-icon-wrap {
+        width: 72px;
+        height: 72px;
+        margin-bottom: 32px;
+      }
+
+      .hero-icon-wrap .material-icons {
+        font-size: 32px;
+      }
+
+      .hero h1 {
+        line-height: 1.8;
+      }
+
+      .hero-message {
+        line-height: 2.4;
+        margin-bottom: 36px;
+      }
+
+      .schedule-card {
+        padding: 24px 28px;
+        max-width: 300px;
+      }
+
+      .schedule-date {
+        font-size: 0.85rem;
+      }
+
+      .wave svg {
+        height: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-indicator" id="scrollBar"></div>
+
+  <!-- Navigation -->
+  <nav id="mainNav">
+    <a href="#" class="nav-logo">Kae<span> Kiyozumi</span></a>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <!-- Background blobs -->
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="hero-blob hero-blob-3"></div>
+
+    <div class="hero-content">
+      <!-- Check icon -->
+      <div class="fi">
+        <div class="hero-icon-wrap">
+          <span class="material-icons">check</span>
+        </div>
+      </div>
+
+      <!-- Decorative line -->
+      <div class="hero-line fi delay-1"></div>
+
+      <!-- Main heading -->
+      <h1 class="fi delay-2">
+        興味を持っていただき<br><span class="accent">ありがとうございます。</span>
+      </h1>
+
+      <!-- Message body -->
+      <p class="hero-message fi delay-3">詳細は改めて<br>メルマガでお届けします。<br><span class="material-icons message-mail-icon">mail_outline</span>楽しみにお待ちください。</p>
+
+      <!-- Seminar Schedule -->
+      <div class="schedule-card fi delay-4">
+        <p class="schedule-label">セミナー開催予定</p>
+        <div class="schedule-divider"></div>
+        <p class="schedule-date">2026年4月17日（金）21:00〜</p>
+        <p class="schedule-date">2026年4月25日（土）10:00〜</p>
+        <div class="schedule-divider"></div>
+        <p class="schedule-note">詳細はメルマガでご案内します</p>
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- Wave Divider -->
+  <div class="wave">
+    <svg viewBox="0 0 1440 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,45 C180,90 360,5 540,45 C720,85 900,10 1080,45 C1200,68 1360,28 1440,42 L1440,90 L0,90 Z" fill="#060D1A"/>
+    </svg>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-text">&copy; 2026 Kae<span class="accent"> Kiyozumi</span>. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Scroll animations (Intersection Observer)
+      const items = Array.from(document.querySelectorAll('.fi'));
+      const show = el => el.classList.add('visible');
+
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(show);
+        return;
+      }
+
+      const io = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            show(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.06 });
+
+      items.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.92) show(el);
+        else io.observe(el);
+      });
+
+      // Navigation scroll effect
+      const mainNav = document.getElementById('mainNav');
+      window.addEventListener('scroll', () => {
+        mainNav.classList.toggle('scrolled', window.scrollY > 40);
+      }, { passive: true });
+
+      // Scroll progress bar
+      const scrollBar = document.getElementById('scrollBar');
+      window.addEventListener('scroll', () => {
+        const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+        scrollBar.style.width = scrolled + '%';
+      }, { passive: true });
+    });
+  </script>
+</body>
+</html>
